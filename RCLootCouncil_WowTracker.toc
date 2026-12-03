@@ -5,6 +5,7 @@
 ## Version: 0.1.0
 ## Dependencies: RCLootCouncil
 ## SavedVariables: RCLootCouncil_WowTrackerDB
+## X-Curse-Project-ID: 1849308
 
 Data.lua
 Core.lua

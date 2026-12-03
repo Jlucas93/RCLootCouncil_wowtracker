@@ -52,7 +52,7 @@ WT1:<geradoEm unix>:<checksum>:Nome-Realm=itemId.SLOT[*],...;Outro-Realm=...
 
 Tag `vX.Y.Z` dispara `.github/workflows/release.yml`: roda os testes e o BigWigsMods/packager publica no CurseForge e no
 Wago (`.pkgmeta`, pasta `RCLootCouncil_WowTracker`). Precisa dos secrets `CF_API_KEY` e `WAGO_API_TOKEN` no repositório e
-de `## X-Curse-Project-ID:` e `## X-Wago-ID:` no `.toc`, depois de criar os projetos. Suba o `## Version:` e o
+de `## X-Curse-Project-ID:` (CurseForge **1849308**, `rclootcouncil-wowtracker`, já no `.toc`) e `## X-Wago-ID:` (falta criar o projeto no Wago) no `.toc`. O `CF_API_KEY` já está no GitHub; sem `WAGO_API_TOKEN` o empacotador pula o Wago. O RCLootCouncil entra como dependência obrigatória pelo `.pkgmeta`. Logo dos sites em `assets/logo.png` (fora do pacote). Suba o `## Version:` e o
 `CHANGELOG.md` junto.
 
 ## Instalar para testar (sem CurseForge)

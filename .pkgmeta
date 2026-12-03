@@ -1,7 +1,11 @@
 package-as: RCLootCouncil_WowTracker
 
+required-dependencies:
+  - rclootcouncil
+
 ignore:
   - tests
+  - assets
   - node_modules
   - package.json
   - package-lock.json
