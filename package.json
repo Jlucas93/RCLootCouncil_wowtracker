@@ -1,0 +1,12 @@
+{
+  "name": "rclootcouncil-wowtracker-tests",
+  "private": true,
+  "description": "Testes fora do jogo: sintaxe Lua 5.1 e leitura do código de importação",
+  "scripts": {
+    "test": "node tests/syntax.js Data.lua Core.lua Import.lua VotingColumn.lua && node tests/data.test.js"
+  },
+  "devDependencies": {
+    "fengari": "^0.1.4",
+    "luaparse": "^0.3.1"
+  }
+}

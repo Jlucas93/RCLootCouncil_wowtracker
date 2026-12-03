@@ -1,0 +1,12 @@
+## Interface: 120107
+## Title: RCLootCouncil - WowTracker
+## Notes: Mostra na votação do RCLootCouncil se o item é o BiS de cada candidato, a partir do BiS cadastrado no WowTracker.
+## Author: Jlucas93
+## Version: 0.1.0
+## Dependencies: RCLootCouncil
+## SavedVariables: RCLootCouncil_WowTrackerDB
+
+Data.lua
+Core.lua
+Import.lua
+VotingColumn.lua
