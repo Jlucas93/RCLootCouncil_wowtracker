@@ -44,6 +44,21 @@ D.Clear(db2)
 check(not D.HasData() and db2.code == nil, "limpa")
 check(D.Import({}, "WT1:1700000000:0:") and D.Summary().playerCount == 0, "codigo vazio valido")
 check(D.IsStale(), "codigo de 2023 e velho")
+local older = "WT1:1700000000:0:"
+D.Load({}, code)
+check(D.Source() == D.SOURCE_APP and D.Summary().playerCount == 3, "usa o BiS do app sem codigo colado")
+D.Load({ code = older }, code)
+check(D.Source() == D.SOURCE_APP, "app mais novo vence o colado")
+D.Load({ code = code }, older)
+check(D.Source() == D.SOURCE_PASTED and D.Summary().playerCount == 3, "colado mais novo vence o app")
+D.Load({ code = code }, "lixo")
+check(D.Source() == D.SOURCE_PASTED, "dado invalido do app e ignorado")
+local db3 = {}
+D.Load(db3, code)
+D.Import(db3, older)
+check(D.Source() == D.SOURCE_APP and db3.code == older, "importar codigo antigo nao troca o do app")
+D.Clear(db3)
+check(D.HasData() and D.Source() == D.SOURCE_APP, "limpar mantem o BiS do app")
 `;
 lauxlib.luaL_loadstring(L, to_luastring(prelude));
 lua.lua_pushstring(L, to_luastring(dataFile));

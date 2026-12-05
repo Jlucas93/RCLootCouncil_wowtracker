@@ -2,8 +2,9 @@
 ## Title: RCLootCouncil - WowTracker
 ## Notes: Mostra na votação do RCLootCouncil se o item é o BiS de cada candidato, a partir do BiS cadastrado no WowTracker.
 ## Author: Jlucas93
-## Version: 0.1.0
+## Version: 0.2.0
 ## Dependencies: RCLootCouncil
+## OptionalDeps: RCLootCouncil_WowTracker_Data
 ## SavedVariables: RCLootCouncil_WowTrackerDB
 ## X-Curse-Project-ID: 1849308
 

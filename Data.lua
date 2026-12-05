@@ -9,6 +9,8 @@ local Data = {}
 ns.Data = Data
 
 Data.VERSION = "WT1"
+Data.SOURCE_PASTED = "PASTED"
+Data.SOURCE_APP = "APP"
 Data.STALE_AFTER_SECONDS = 7 * 24 * 60 * 60
 
 local CHECKSUM_MODULUS = 16777213
@@ -22,6 +24,8 @@ local players = {}
 local generatedAt = nil
 local playerCount = 0
 local itemCount = 0
+local source = nil
+local appCode = nil
 
 local function checksum(body)
     local sum = 0
@@ -89,20 +93,29 @@ local function parse(code)
     return parsed
 end
 
-local function apply(parsed)
+local function apply(parsed, from)
     players = parsed and parsed.players or {}
     generatedAt = parsed and parsed.generatedAt or nil
     playerCount = parsed and parsed.playerCount or 0
     itemCount = parsed and parsed.itemCount or 0
+    source = parsed and from or nil
 end
 
-function Data.Load(db)
-    if not db.code then
-        apply(nil)
-        return
+local function applyNewest(db)
+    local pasted = db.code and parse(db.code) or nil
+    local fromApp = appCode and parse(appCode) or nil
+    if fromApp and (not pasted or fromApp.generatedAt >= pasted.generatedAt) then
+        apply(fromApp, Data.SOURCE_APP)
+    else
+        apply(pasted, Data.SOURCE_PASTED)
     end
-    local parsed = parse(db.code)
-    apply(parsed)
+end
+
+-- feed é o texto que o app de Windows grava no addon de dados; entre ele e o código
+-- colado vale o gerado mais recentemente.
+function Data.Load(db, feed)
+    appCode = feed
+    applyNewest(db)
 end
 
 function Data.Import(db, code)
@@ -112,14 +125,18 @@ function Data.Import(db, code)
     end
     db.code = code:gsub("%s+", "")
     db.importedAt = time()
-    apply(parsed)
+    applyNewest(db)
     return true
 end
 
 function Data.Clear(db)
     db.code = nil
     db.importedAt = nil
-    apply(nil)
+    applyNewest(db)
+end
+
+function Data.Source()
+    return source
 end
 
 function Data.HasData()

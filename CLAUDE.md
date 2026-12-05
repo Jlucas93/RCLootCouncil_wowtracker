@@ -6,7 +6,9 @@ cadastra no site. Plano e decisões: [`../PLANO-ADDON-RCLOOT.md`](../PLANO-ADDON
 
 ## Como o dado chega
 
-O jogo não acessa a internet. O raid leader copia um texto no site (aba BiS da Raid, "Código do addon",
+O jogo não acessa a internet. São dois caminhos, e vale o **gerado mais recentemente** (`geradoEm`): o app de Windows
+(1.9.0+) grava o texto em `AddOns/RCLootCouncil_WowTracker_Data/Data.lua` (global `RCLootCouncil_WowTrackerFeed`; pasta
+separada para o CurseForge e o Wago não apagarem; carregada antes por `## OptionalDeps`), ou o raid leader copia um texto no site (aba BiS da Raid, "Código do addon",
 `GET /api/cores/:id/bis-export/import-string`) e cola no jogo com `/wt import`. O addon guarda o texto em
 `RCLootCouncil_WowTrackerDB.code` (SavedVariables, por conta) e remonta o índice a cada login. Atualizar o addon não
 apaga o dado.
@@ -25,7 +27,7 @@ WT1:<geradoEm unix>:<checksum>:Nome-Realm=itemId.SLOT[*],...;Outro-Realm=...
 
 | Arquivo            | O que faz                                                                                   |
 | ------------------ | ------------------------------------------------------------------------------------------- |
-| `Data.lua`         | lê e valida o código, guarda o índice, `Lookup(candidato, itemID)` → `BIS`, `OBTAINED`, `NOT_BIS`, `NO_DATA` |
+| `Data.lua`         | lê e valida o código, escolhe entre o colado e o do app, guarda o índice, `Lookup(candidato, itemID)` → `BIS`, `OBTAINED`, `NOT_BIS`, `NO_DATA` |
 | `Core.lua`         | módulo `RCWowTracker` do RCLootCouncil, SavedVariables, `/wt` e `/wowtracker`                |
 | `Import.lua`       | janela de colar (AceGUI, que vem com o RCLootCouncil)                                        |
 | `VotingColumn.lua` | coluna `wowtrackerBis` depois de "response", pela API `RCVotingFrame:AddColumn` (RCLootCouncil 3.26+) |

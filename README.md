@@ -15,8 +15,12 @@ item que dropou é o **BiS** de cada candidato, a partir do BiS que o Core cadas
 2. No site, aba **BiS da Raid**, clique em **Código do addon** e em **Copiar código** (raid leader ou admin).
 3. No jogo, digite `/wt import`, cole o código e clique em **Aceitar**.
 
-O jogo não acessa a internet: o addon mostra o BiS do momento em que o código foi gerado. Mudou o BiS no site, gere e
-importe de novo. Passados 7 dias, o cabeçalho vira "BiS (velho)".
+**Sem copiar código:** no app WoWTracker para Windows (raid leader ou admin), ligue "Atualizar o BiS do addon sozinho"
+em Configurações do app. O app grava o BiS na pasta `RCLootCouncil_WowTracker_Data` e o jogo o lê ao entrar ou no
+`/reload`. Na primeira vez, se o WoW estiver aberto, feche e abra o jogo.
+
+O jogo não acessa a internet nem relê arquivos sozinho: mudou o BiS no site, é preciso `/reload` (com o app) ou importar
+um código novo. Vale sempre o BiS gerado mais recentemente. Passados 7 dias, o cabeçalho vira "BiS (velho)".
 
 Comandos: `/wt import`, `/wt status`, `/wt clear`.
 
