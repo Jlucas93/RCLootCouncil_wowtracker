@@ -25,11 +25,11 @@ WT1:<geradoEm unix>:<checksum>:Nome-Realm=itemId.SLOT[*],...;Outro-Realm=...
 
 ## Arquivos
 
-| Arquivo            | O que faz                                                                                   |
-| ------------------ | ------------------------------------------------------------------------------------------- |
-| `Data.lua`         | lê e valida o código, escolhe entre o colado e o do app, guarda o índice, `Lookup(candidato, itemID)` → `BIS`, `OBTAINED`, `NOT_BIS`, `NO_DATA` |
-| `Core.lua`         | módulo `RCWowTracker` do RCLootCouncil, SavedVariables, `/wt` e `/wowtracker`                |
-| `Import.lua`       | janela de colar (AceGUI, que vem com o RCLootCouncil)                                        |
+| Arquivo | O que faz |
+| --- | --- |
+| `Data.lua` | lê e valida o código, escolhe entre o colado e o do app, guarda o índice, `Lookup(candidato, itemID)` → `BIS`, `OBTAINED`, `NOT_BIS`, `NO_DATA` |
+| `Core.lua` | módulo `RCWowTracker` do RCLootCouncil, SavedVariables, `/wt` e `/wowtracker` |
+| `Import.lua` | janela de colar (AceGUI, que vem com o RCLootCouncil) |
 | `VotingColumn.lua` | coluna `wowtrackerBis` depois de "response", pela API `RCVotingFrame:AddColumn` (RCLootCouncil 3.26+) |
 
 ## Regras
