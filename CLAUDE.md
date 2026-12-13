@@ -1,7 +1,7 @@
 # CLAUDE.md — wow-core-addon
 
 Addon do jogo `RCLootCouncil_WowTracker` (repositório `Jlucas93/RCLootCouncil_wowtracker`, pasta local `wow-core-addon`): Lua 5.1 do WoW, **módulo do RCLootCouncil**: coluna "BiS" na janela de votação, com o BiS que o Core
-cadastra no site. Plano e decisões: [`../PLANO-ADDON-RCLOOT.md`](../PLANO-ADDON-RCLOOT.md). Visão geral:
+cadastra no site. O que falta: [`../PLANOS.md`](../PLANOS.md). Visão geral:
 [`../CLAUDE.md`](../CLAUDE.md).
 
 ## Como o dado chega
